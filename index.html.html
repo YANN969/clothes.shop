@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NOVA APPAREL | Dark Luxury Cloth Store</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0a0c12, #030507);
+            color: #f0f0f0;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1d2b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6c5ce7;
+            border-radius: 10px;
+        }
+
+        /* container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(108, 92, 231, 0.25);
+        }
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e0d4ff, #a77cff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #a0a3b5;
+            display: block;
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #ddddff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #b77cff;
+            text-shadow: 0 0 5px rgba(183,124,255,0.4);
+        }
+        .cart-icon {
+            font-size: 1.4rem;
+            position: relative;
+            cursor: pointer;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: #ff4d6d;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* hero section */
+        .hero {
+            text-align: center;
+            padding: 70px 0 50px;
+        }
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(130deg, #fff, #b77cff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            margin-top: 16px;
+            font-size: 1.2rem;
+            color: #bcbcd0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* produk grid */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 50px 0 30px 0;
+            border-left: 5px solid #a77cff;
+            padding-left: 20px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 70px;
+        }
+        .product-card {
+            background: rgba(18, 20, 30, 0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s;
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            box-shadow: 0 20px 35px -15px rgba(0,0,0,0.5);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 40px -18px rgba(167, 124, 255, 0.4);
+            border-color: #a77cff;
+        }
+        .img-wrapper {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            background: #11131f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.03);
+        }
+        .product-info {
+            padding: 20px 20px 24px;
+        }
+        .product-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .product-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #cfb3ff;
+            margin: 12px 0;
+        }
+        .product-price small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #9d9db0;
+        }
+        .product-desc {
+            font-size: 0.85rem;
+            color: #b9b9d0;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .btn-add {
+            background: linear-gradient(95deg, #4c2b8a, #2a1b55);
+            border: none;
+            width: 100%;
+            padding: 12px 0;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+        }
+        .btn-add:hover {
+            background: linear-gradient(95deg, #6b44c5, #3f2a7a);
+            box-shadow: 0 5px 12px rgba(107, 68, 197, 0.4);
+            transform: scale(0.98);
+        }
+
+        /* cart sidebar */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .cart-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            background: #0c0e17;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.7);
+            z-index: 1001;
+            transition: 0.35s ease-out;
+            display: flex;
+            flex-direction: column;
+            padding: 28px 20px;
+            border-left: 1px solid #3a2c62;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #2a2640;
+        }
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #ccc;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            background: #12141f;
+            border-radius: 18px;
+            padding: 10px;
+        }
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+        .cart-item-details {
+            flex: 1;
+        }
+        .cart-item-title {
+            font-weight: 600;
+        }
+        .cart-item-price {
+            color: #bc9eff;
+        }
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .cart-item-qty button {
+            background: #2a2540;
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .cart-total {
+            padding-top: 20px;
+            border-top: 2px solid #2a2540;
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+        }
+        .checkout-btn {
+            margin-top: 20px;
+            background: #6c5ce7;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .empty-cart {
+            text-align: center;
+            color: #aaa;
+            margin-top: 40px;
+        }
+
+        /* footer */
+        footer {
+            margin-top: 70px;
+            text-align: center;
+            padding: 32px 0;
+            border-top: 1px solid rgba(108,92,231,0.2);
+            color: #8585a0;
+        }
+
+        @media (max-width: 760px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: #2a2a3b;
+            backdrop-filter: blur(12px);
+            padding: 12px 20px;
+            border-radius: 40px;
+            color: #fff;
+            font-weight: 500;
+            z-index: 1100;
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+            border-left: 4px solid #a77cff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>NOVA APPAREL</h1>
+            <span>dark luxury · street essence</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#">Collection</a>
+            <a href="#">New Arrivals</a>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h2>ELEVATED STREETWEAR</h2>
+        <p>Bold silhouettes. Dark aesthetics. Premium quality fabrics.</p>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="section-title">✨ Signature Pieces</div>
+    <div class="products-grid" id="productsGrid"></div>
+
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <span><i class="fas fa-shopping-bag"></i> Your Cart</span>
+        <button class="close-cart" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItemsList">
+        <div class="empty-cart">Your cart is empty.</div>
+    </div>
+    <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotalPrice">Rp 0</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">Checkout →</button>
+</div>
+
+<div id="toastMsg" class="toast-msg">✨ Added to cart</div>
+
+<script>
+    // ----- DATA PRODUK dengan foto-foto menarik (high-res style placeholder via unsplash - fashion themed)
+    // Semua gambar dari sumber bebas dan relevan dengan pakaian modern (streetwear, casual, jacket, hoodie, pants)
+    const products = [
+        {
+            id: 1,
+            name: "Onyx Cargo Jacket",
+            price: 899000,
+            desc: "Water-resistant, oversized fit with 6 pockets. Dark techwear style.",
+            image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&auto=format",
+            alt: "cargo jacket"
+        },
+        {
+            id: 2,
+            name: "Nocturnal Hoodie",
+            price: 549000,
+            desc: "Premium fleece, embroidered logo, relaxed hood, soft-touch black.",
+            image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&auto=format",
+            alt: "hoodie"
+        },
+        {
+            id: 3,
+            name: "Shadow Slim Pants",
+            price: 479000,
+            desc: "Stretch cotton, tapered fit, subtle reflective details.",
+            image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&auto=format",
+            alt: "black pants"
+        },
+        {
+            id: 4,
+            name: "Void Tee",
+            price: 299000,
+            desc: "100% combed cotton, oversized graphic print, breathable.",
+            image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&auto=format",
+            alt: "t-shirt"
+        },
+        {
+            id: 5,
+            name: "Eclipse Bomber",
+            price: 1299000,
+            desc: "Satin finish, ribbed cuffs, urban silhouette with quilted lining.",
+            image: "https://images.unsplash.com/photo-1604664863666-75f86da6c4b5?w=500&auto=format",
+            alt: "bomber jacket"
+        },
+        {
+            id: 6,
+            name: "Pharaoh Knit Sweater",
+            price: 699000,
+            desc: "Textured knit, high neck, modern avant-garde design.",
+            image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&auto=format",
+            alt: "knit sweater"
+        }
+    ];
+
+    // Cart state
+    let cart = []; // each item: {id, name, price, quantity, image}
+
+    // DOM elements
+    const productsGrid = document.getElementById('productsGrid');
+    const cartCountSpan = document.getElementById('cartCount');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartItemsContainer = document.getElementById('cartItemsList');
+    const cartTotalSpan = document.getElementById('cartTotalPrice');
+    const toastMsg = document.getElementById('toastMsg');
+
+    let toastTimeout;
+
+    function showToast(message) {
+        toastMsg.textContent = message || "✨ Added to cart";
+        toastMsg.style.opacity = "1";
+        if(toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toastMsg.style.opacity = "0";
+        }, 2000);
+    }
+
+    // format Rupiah
+    function formatRupiah(amount) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(amount);
+    }
+
+    // save cart to localStorage
+    function saveCart() {
+        localStorage.setItem('novaCart', JSON.stringify(cart));
+        updateCartUI();
+    }
+
+    function loadCart() {
+        const stored = localStorage.getItem('novaCart');
+        if(stored) {
+            try {
+                cart = JSON.parse(stored);
+            } catch(e) { cart = []; }
+        } else {
+            cart = [];
+        }
+        updateCartUI();
+    }
+
+    // update total items badge + cart drawer
+    function updateCartUI() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCountSpan.innerText = totalItems;
+        renderCartItems();
+        // total price
+        const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        cartTotalSpan.innerText = formatRupiah(totalPrice);
+        saveCart();
+    }
+
+    function renderCartItems() {
+        if(!cartItemsContainer) return;
+        if(cart.length === 0) {
+            cartItemsContainer.innerHTML = `<div class="empty-cart"><i class="fas fa-bag-shopping"></i> <br/> Your cart is empty.</div>`;
+            return;
+        }
+        cartItemsContainer.innerHTML = cart.map(item => `
+            <div class="cart-item" data-id="${item.id}">
+                <img class="cart-item-img" src="${item.image}" alt="${item.name}">
+                <div class="cart-item-details">
+                    <div class="cart-item-title">${item.name}</div>
+                    <div class="cart-item-price">${formatRupiah(item.price)}</div>
+                    <div class="cart-item-qty">
+                        <button class="dec-qty" data-id="${item.id}">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="inc-qty" data-id="${item.id}">+</button>
+                        <button class="remove-item" data-id="${item.id}" style="background:transparent; margin-left:8px; color:#ff7b89;"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        // attach events for dynamic buttons
+        document.querySelectorAll('.dec-qty').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                updateQuantity(id, -1);
+            });
+        });
+        document.querySelectorAll('.inc-qty').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                updateQuantity(id, 1);
+            });
+        });
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                removeCartItem(id);
+            });
+        });
+    }
+
+    function updateQuantity(productId, delta) {
+        const index = cart.findIndex(i => i.id === productId);
+        if(index !== -1) {
+            const newQty = cart[index].quantity + delta;
+            if(newQty <= 0) {
+                cart.splice(index,1);
+                showToast("Item removed");
+            } else {
+                cart[index].quantity = newQty;
+                showToast("Cart updated");
+            }
+            updateCartUI();
+        }
+    }
+
+    function removeCartItem(productId) {
+        cart = cart.filter(i => i.id !== productId);
+        updateCartUI();
+        showToast("Item removed");
+    }
+
+    function addToCart(product) {
+        const existing = cart.find(item => item.id === product.id);
+        if(existing) {
+            existing.quantity += 1;
+            showToast(`+1 ${product.name}`);
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                quantity: 1,
+                image: product.image
+            });
+            showToast(`${product.name} added to cart`);
+        }
+        updateCartUI();
+        // optional: open sidebar after adding?
+        // openCartSidebar();
+    }
+
+    // open cart sidebar
+    function openCartSidebar() {
+        cartSidebar.classList.add('open');
+        cartOverlay.classList.add('active');
+    }
+    function closeCartSidebar() {
+        cartSidebar.classList.remove('open');
+        cartOverlay.classList.remove('active');
+    }
+
+    // render products from data
+    function renderProducts() {
+        if(!productsGrid) return;
+        productsGrid.innerHTML = products.map(prod => `
+            <div class="product-card">
+                <div class="img-wrapper">
+                    <img class="product-img" src="${prod.image}" alt="${prod.name}" loading="lazy" onerror="this.src='https://placehold.co/500x600/1e1a2e/bbaaff?text=NOVA'">
+                </div>
+                <div class="product-info">
+                    <div class="product-title">${prod.name}</div>
+                    <div class="product-price">${formatRupiah(prod.price)} <small></small></div>
+                    <div class="product-desc">${prod.desc}</div>
+                    <button class="btn-add" data-id="${prod.id}"><i class="fas fa-plus-circle"></i> Add to Cart</button>
+                </div>
+            </div>
+        `).join('');
+
+        // attach add to cart events
+        document.querySelectorAll('.btn-add').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                const product = products.find(p => p.id === id);
+                if(product) addToCart(product);
+            });
+        });
+    }
+
+    // checkout simulation
+    function handleCheckout() {
+        if(cart.length === 0) {
+            showToast("Cart is empty, add items first!");
+            return;
+        }
+        alert(`🛍️ Thank you for shopping at NOVA APPAREL!\nTotal: ${formatRupiah(cart.reduce((s,i)=>s+(i.price*i.quantity),0))}\nYour order will be processed. (Demo)`);
+        // optional: clear cart after successful checkout simulation?
+        // cart = []; updateCartUI(); closeCartSidebar(); showToast("Order placed! Cart cleared");
+        // uncomment if you want demo reset:
+        // cart = [];
+        // updateCartUI();
+        // closeCartSidebar();
+        // showToast("Order placed! ✨");
+    }
+
+    // event binding
+    document.getElementById('cartIcon')?.addEventListener('click', openCartSidebar);
+    document.getElementById('closeCartBtn')?.addEventListener('click', closeCartSidebar);
+    cartOverlay?.addEventListener('click', closeCartSidebar);
+    document.getElementById('checkoutBtn')?.addEventListener('click', handleCheckout);
+
+    // initialize
+    function init() {
+        renderProducts();
+        loadCart();
+    }
+
+    init();
+</script>
+
+<footer>
+    <p>© 2025 NOVA APPAREL — Dark sophistication. All visuals for demo purpose.</p>
+    <p style="margin-top: 8px; font-size: 0.8rem;"><i class="fas fa-moon"></i> immersive online store | free shipping over IDR 800K</p>
+</footer>
+
+</body>
+</html>
